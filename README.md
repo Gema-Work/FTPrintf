@@ -27,6 +27,14 @@ of characters printed, like the original `printf()`.
 | `%X`       | An unsigned integer in uppercase hexadecimal        |
 | `%%`       | A literal percent sign                              |
 
+### Algorithm and design choices
+
+The format string is read and write **one character at a time**:
+
+1. Ordinary characters are written directly with 'write()'.
+2. When a '%' is foundm the next character is sent to 'printformat()', wich acts as a dispatcher: it fetches the next argument with 'va_arg' using the right type and calls the matching helper.
+3. Each helper returns the number of characters it wrote, and these values are added up to build the final return value.
+
 ## Instructions
 
 ### Compilation
